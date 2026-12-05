@@ -75,18 +75,44 @@ h1{margin:.42em 0 0;font-size:clamp(38px,7vw,66px);line-height:1.02;letter-spaci
 }
 @keyframes rule{to{transform:translateX(0)}}
 .actions{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 0}
+/* Buttons: a slow comet of light orbits the pill, dim rail everywhere else. */
 .btn{
-  display:inline-flex;align-items:center;gap:9px;
+  --ring-base:var(--ln); --ring-mid:color-mix(in srgb,var(--a) 70%,transparent); --ring-core:#EAF1FF; --fill:var(--pn);
+  position:relative;display:inline-flex;align-items:center;gap:9px;overflow:hidden;isolation:isolate;
   font:600 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;
-  padding:13px 18px;border-radius:999px;border:1px solid var(--ln);color:var(--t);
-  transition:border-color .2s,background .2s,transform .2s var(--ease),box-shadow .25s;
+  padding:13px 18px;border-radius:999px;border:0;color:var(--t);
+  transition:transform .2s var(--ease),box-shadow .25s;
 }
-.btn:hover{text-decoration:none;border-color:color-mix(in srgb,var(--a) 60%,var(--ln));background:color-mix(in srgb,var(--a) 10%,transparent);transform:translateY(-1px);box-shadow:0 8px 24px -14px color-mix(in srgb,var(--a) 60%,transparent)}
-.btn.solid{background:var(--a);border-color:var(--a);color:#08101f;box-shadow:0 10px 30px -16px var(--a)}
+.btn::before{
+  content:"";position:absolute;left:50%;top:50%;width:280%;aspect-ratio:1;z-index:0;
+  transform:translate(-50%,-50%);
+  background:conic-gradient(from 0deg,
+    var(--ring-base) 0deg 238deg,
+    color-mix(in srgb,var(--ring-mid) 30%,var(--ring-base)) 270deg,
+    color-mix(in srgb,var(--ring-mid) 75%,var(--ring-base)) 300deg,
+    var(--ring-mid) 318deg,
+    var(--ring-core) 330deg,
+    var(--ring-mid) 343deg,
+    var(--ring-base) 360deg);
+  animation:btn-orbit 5.5s linear infinite;
+  will-change:transform;
+}
+.btn::after{
+  content:"";position:absolute;inset:2px;border-radius:inherit;background:var(--fill);z-index:1;
+  transition:background .2s;
+}
+.btn .lbl{position:relative;z-index:2;display:inline-flex;align-items:center;gap:9px}
+@keyframes btn-orbit{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.btn:hover{transform:translateY(-1px);box-shadow:0 8px 24px -14px color-mix(in srgb,var(--a) 60%,transparent)}
+.btn:hover::after{background:color-mix(in srgb,var(--a) 10%,var(--fill))}
+.btn.solid{--ring-base:rgba(255,255,255,.38);--ring-mid:#ffffff;--ring-core:#ffffff;--fill:var(--a);color:#08101f}
 html[data-theme="light"] .btn.solid{color:#fff}
-.btn.solid:hover{background:color-mix(in srgb,var(--a) 88%,#fff);transform:translateY(-1px)}
+.btn.solid:hover{box-shadow:0 10px 30px -16px var(--a)}
+.btn.solid:hover::after{background:color-mix(in srgb,var(--a) 88%,#fff)}
 .btn .ar{transition:transform .22s var(--ease)}
 .btn:hover .ar{transform:translate(2px,-2px)}
+@media (prefers-reduced-motion:reduce){.btn::before{animation:none;background:var(--ring-base)}}
+
 
 /* ---------- stats ---------- */
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:44px 0 0;border-top:1px solid var(--hr);border-bottom:1px solid var(--hr)}
@@ -231,9 +257,9 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
     <p class="lede">I build Android apps that do one job well — from the app and its backend to the store listing.</p>
     <div class="rule"></div>
     <div class="actions">
-      <a class="btn solid" href="https://github.com/ivaylozhivkov88" data-sfx>GitHub <span class="ar">↗</span></a>
-      <a class="btn" href="https://izstudio.web.app" data-sfx>Studio site <span class="ar">↗</span></a>
-      <a class="btn" href="mailto:ivaylozhivkov88@gmail.com" data-sfx>Email <span class="ar">↗</span></a>
+      <a class="btn solid" href="https://github.com/ivaylozhivkov88" data-sfx><span class="lbl">GitHub <span class="ar">↗</span></span></a>
+      <a class="btn" href="https://izstudio.web.app" data-sfx><span class="lbl">Studio site <span class="ar">↗</span></span></a>
+      <a class="btn" href="mailto:ivaylozhivkov88@gmail.com" data-sfx><span class="lbl">Email <span class="ar">↗</span></span></a>
     </div>
 
     <div class="stats rv">
